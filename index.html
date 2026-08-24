@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NOIR | Premium Restaurant Demo</title>
+
+<meta name="description" content="Premium restaurant website demo">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Georgia, "Times New Roman", serif;
+    background: #0b0a09;
+    color: #f5f1e8;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* NAVIGATION */
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(11,10,9,.82);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+nav {
+    max-width: 1200px;
+    margin: auto;
+    padding: 22px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 24px;
+    letter-spacing: 5px;
+    font-weight: bold;
+}
+
+.logo span {
+    font-size: 11px;
+    display: block;
+    letter-spacing: 4px;
+    opacity: .55;
+    margin-top: -4px;
+}
+
+nav ul {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+}
+
+nav a {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: .8;
+    transition: .25s;
+}
+
+nav a:hover {
+    opacity: 1;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(5,4,3,.9),
+            rgba(5,4,3,.35)
+        ),
+        url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=2000&q=90")
+        center/cover;
+}
+
+.hero-content {
+    max-width: 1200px;
+    width: 100%;
+    margin: auto;
+    padding: 160px 28px 100px;
+}
+
+.eyebrow {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    opacity: .7;
+}
+
+.hero h1 {
+    font-size: clamp(65px, 10vw, 135px);
+    line-height: .85;
+    font-weight: normal;
+    margin: 25px 0;
+    max-width: 900px;
+}
+
+.hero h1 em {
+    font-style: italic;
+}
+
+.hero p {
+    max-width: 520px;
+    font-size: 18px;
+    color: #d0cbc1;
+    margin-bottom: 35px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 16px 30px;
+    border: 1px solid rgba(255,255,255,.45);
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #f5f1e8;
+    color: #0b0a09;
+}
+
+/* GENERAL */
+
+section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 120px 28px;
+}
+
+.label {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    opacity: .5;
+}
+
+.title {
+    font-size: clamp(42px, 6vw, 72px);
+    font-weight: normal;
+    line-height: 1;
+    margin: 18px 0 30px;
+}
+
+/* INTRO */
+
+.intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+}
+
+.intro-text p {
+    color: #aaa49a;
+    font-size: 17px;
+    max-width: 540px;
+}
+
+.intro-image img {
+    width: 100%;
+    height: 520px;
+    object-fit: cover;
+}
+
+/* MENU */
+
+.menu-section {
+    background: #11100e;
+}
+
+.menu-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 120px 28px;
+}
+
+.menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 30px;
+}
+
+.menu-header p {
+    color: #8e8980;
+    max-width: 350px;
+}
+
+.menu {
+    margin-top: 65px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 70px;
+}
+
+.menu-item {
+    padding: 28px 0;
+    border-bottom: 1px solid #292724;
+}
+
+.menu-item-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.menu-item h3 {
+    font-size: 22px;
+    font-weight: normal;
+}
+
+.price {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    opacity: .6;
+    white-space: nowrap;
+}
+
+.menu-item p {
+    color: #88837b;
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+/* GALLERY */
+
+.gallery {
+    display: grid;
+    grid-template-columns: 1.4fr .8fr .8fr;
+    grid-template-rows: 250px 250px;
+    gap: 12px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gallery img:first-child {
+    grid-row: span 2;
+}
+
+/* EXPERIENCE */
+
+.experience {
+    background:
+        linear-gradient(
+            rgba(8,7,6,.78),
+            rgba(8,7,6,.78)
+        ),
+        url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=2000&q=85")
+        center/cover;
+}
+
+.experience-content {
+    max-width: 750px;
+    padding: 90px 0;
+}
+
+.experience p {
+    color: #c5c0b6;
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+/* FEATURES */
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 40px;
+    margin-top: 60px;
+}
+
+.feature {
+    padding-top: 25px;
+    border-top: 1px solid #3a3732;
+}
+
+.feature-number {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    opacity: .4;
+}
+
+.feature h3 {
+    font-size: 25px;
+    font-weight: normal;
+    margin: 20px 0 12px;
+}
+
+.feature p {
+    color: #88837b;
+    font-size: 15px;
+}
+
+/* RESERVATION */
+
+.reservation {
+    text-align: center;
+}
+
+.reservation-box {
+    border: 1px solid #302d29;
+    padding: 90px 30px;
+}
+
+.reservation-box p {
+    color: #918c83;
+    max-width: 550px;
+    margin: 0 auto 30px;
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid #24211e;
+    padding: 45px 28px;
+}
+
+.footer-inner {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.footer-inner p {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    color: #66615a;
+    letter-spacing: 1px;
+}
+
+.instagram {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* MOBILE */
+
+@media (max-width: 800px) {
+
+    nav {
+        padding: 18px 20px;
+    }
+
+    nav ul {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .hero h1 {
+        font-size: 64px;
+    }
+
+    .intro {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+
+    .intro-image img {
+        height: 380px;
+    }
+
+    .menu {
+        grid-template-columns: 1fr;
+    }
+
+    .menu-header {
+        display: block;
+    }
+
+    .menu-header p {
+        margin-top: 20px;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 260px 180px;
+    }
+
+    .gallery img:first-child {
+        grid-column: span 2;
+        grid-row: auto;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <a href="#pocetna" class="logo">
+            NOIR
+            <span>RESTAURANT</span>
+        </a>
+
+        <ul>
+            <li><a href="#o-nama">O nama</a></li>
+            <li><a href="#meni">Meni</a></li>
+            <li><a href="#galerija">Galerija</a></li>
+            <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+    </nav>
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero" id="pocetna">
+
+    <div class="hero-content">
+
+        <div class="eyebrow">
+            Fine dining · Beograd
+        </div>
+
+        <h1>
+            Ukus koji<br>
+            ostaje <em>u sećanju.</em>
+        </h1>
+
+        <p>
+            Savremena kuhinja, pažljivo odabrani sastojci
+            i atmosfera stvorena za posebne trenutke.
+        </p>
+
+        <a href="#kontakt" class="btn">
+            Rezervišite sto
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- O NAMA -->
+
+<section id="o-nama">
+
+    <div class="intro">
+
+        <div class="intro-text">
+
+            <div class="label">
+                Naša priča
+            </div>
+
+            <h2 class="title">
+                Više od večere.
+            </h2>
+
+            <p>
+                NOIR je demo primer premium restoranskog sajta.
+                Dizajn je napravljen tako da restoran može da predstavi
+                svoju priču, meni, atmosferu i iskustvo na jednom mestu.
+            </p>
+
+            <br>
+
+            <p>
+                U konačnoj verziji sve informacije, fotografije,
+                meni i kontakt podaci bili bi prilagođeni stvarnom restoranu.
+            </p>
+
+        </div>
+
+        <div class="intro-image">
+            <img
+                src="https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=1200&q=90"
+                alt="Premium restoran">
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MENI -->
+
+<div class="menu-section" id="meni">
+
+    <div class="menu-container">
+
+        <div class="menu-header">
+
+            <div>
+                <div class="label">
+                    Naš meni
+                </div>
+
+                <h2 class="title">
+                    Izbor kuće
+                </h2>
+            </div>
+
+            <p>
+                Primer kako bi restoran mogao da predstavi
+                svoje najpopularnije specijalitete.
+            </p>
+
+        </div>
+
+
+        <div class="menu">
+
+            <div class="menu-item">
+                <div class="menu-item-top">
+                    <h3>Beef Carpaccio</h3>
+                    <span class="price">1.490 RSD</span>
+                </div>
+                <p>Parmezan · rukola · maslinovo ulje</p>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-top">
+                    <h3>Burrata</h3>
+                    <span class="price">1.190 RSD</span>
+                </div>
+                <p>Paradajz · bosiljak · pesto</p>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-top">
+                    <h3>Filet Mignon</h3>
+                    <span class="price">2.890 RSD</span>
+                </div>
+                <p>Sezonsko povrće · sos kuće</p>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-top">
+                    <h3>Risotto</h3>
+                    <span class="price">1.590 RSD</span>
+                </div>
+                <p>Pečurke · parmezan · tartuf</p>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-top">
+                    <h3>Sea Bass</h3>
+                    <span class="price">2.390 RSD</span>
+                </div>
+                <p>Limun · maslinovo ulje · začinsko bilje</p>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-top">
+                    <h3>Chocolate Fondant</h3>
+                    <span class="price">790 RSD</span>
+                </div>
+                <p>Vanila · lešnik · čokolada</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- GALERIJA -->
+
+<section id="galerija">
+
+    <div class="label">
+        Atmosfera
+    </div>
+
+    <h2 class="title">
+        Pogledajte naš svet.
+    </h2>
+
+    <div class="gallery">
+
+        <img
+            src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200&q=90"
+            alt="Restoran">
+
+        <img
+            src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=90"
+            alt="Enterijer">
+
+        <img
+            src="https://images.unsplash.com/photo-1541544741938-0af808871cc0?auto=format&fit=crop&w=900&q=90"
+            alt="Hrana">
+
+        <img
+            src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=90"
+            alt="Jelo">
+
+    </div>
+
+</section>
+
+
+<!-- ISKUSTVO -->
+
+<section class="experience">
+
+    <div class="experience-content">
+
+        <div class="label">
+            Iskustvo
+        </div>
+
+        <h2 class="title">
+            Veče koje ćete želeti da ponovite.
+        </h2>
+
+        <p>
+            Od prvog zalogaja do poslednjeg detalja,
+            svaki element restorana može biti predstavljen
+            kroz moderan i premium web dizajn.
+        </p>
+
+        <a href="#kontakt" class="btn">
+            Rezervišite sto
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURES -->
+
+<section>
+
+    <div class="label">
+        Zašto NOIR
+    </div>
+
+    <h2 class="title">
+        Sve na jednom mestu.
+    </h2>
+
+    <div class="features">
+
+        <div class="feature">
+
+            <span class="feature-number">01</span>
+
+            <h3>Premium dizajn</h3>
+
+            <p>
+                Elegantna prezentacija koja odgovara
+                ozbiljnom restoranu.
+            </p>
+
+        </div>
+
+        <div class="feature">
+
+            <span class="feature-number">02</span>
+
+            <h3>Mobilni prikaz</h3>
+
+            <p>
+                Sajt je prilagođen telefonu, tabletu
+                i računaru.
+            </p>
+
+        </div>
+
+        <div class="feature">
+
+            <span class="feature-number">03</span>
+
+            <h3>Jednostavna rezervacija</h3>
+
+            <p>
+                Gostima je lako da pronađu kontakt
+                i rezervišu sto.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- KONTAKT -->
+
+<section class="reservation" id="kontakt">
+
+    <div class="reservation-box">
+
+        <div class="label">
+            Rezervacije
+        </div>
+
+        <h2 class="title">
+            Vaš sto vas čeka.
+        </h2>
+
+        <p>
+            Kontakt, telefon, Instagram, radno vreme,
+            Google Maps i sistem za rezervacije mogu biti
+            povezani u konačnoj verziji sajta.
+        </p>
+
+        <a href="#" class="btn"
+           onclick="alert('Ovde bi bila povezana rezervacija restorana.'); return false;">
+            Rezervišite sto
+        </a>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    <div class="footer-inner">
+
+        <p>
+            © 2026 NOIR RESTAURANT · PREMIUM DEMO
+        </p>
+
+        <a href="#" class="instagram">
+            INSTAGRAM
+        </a>
+
+    </div>
+
+</footer>
+
+</body>
+</html>
